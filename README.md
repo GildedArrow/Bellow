@@ -1,7 +1,7 @@
 # Bellow Documentation
 
 
-Bellow is a monotyped assembled programming language.
+Bellow is a typeless assembled programming language.
 
 
 ### Labels
