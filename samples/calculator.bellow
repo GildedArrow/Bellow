@@ -1,0 +1,38 @@
+// Calculator
+
+const ADD 1
+const SUB 2
+const MUL 3
+const DIV 4
+
+var firstnum
+var op
+var secondnum
+var result
+
+.loop
+    input firstnum
+    input op
+    input secondnum
+
+    jne not_add, #op, ADD
+        add #firstnum, #secondnum, result
+        jmp end_if
+    .not_add
+    jne not_sub, #op, SUB
+        sub #firstnum, #secondnum, result
+        jmp end_if
+    .not_sub
+    jne not_mul, #op, MUL
+        mul #firstnum, #secondnum, result
+        jmp end_if
+    .not_mul
+    jne end, #op, DIV
+        div #firstnum, #secondnum, result
+    .end_if
+
+    out #result
+    out 10, 1
+
+    jmp loop
+.end
