@@ -1,0 +1,6 @@
+*.bec
+*.exe
+.venv/
+.idea/
+__pycache__/
+test.bellow

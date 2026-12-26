@@ -1,14 +1,16 @@
 from blex import *
 
+
+#(min_args, max_args)
 ARGS_COUNTS = {
 	InstructionType.MOV   : (2, 2),
-	InstructionType.ADD   : (3, 3),
-	InstructionType.SUB   : (3, 3),
-	InstructionType.DIV   : (3, 3),
-	InstructionType.MUL   : (3, 3),
-	InstructionType.MOD   : (3, 3),
-	InstructionType.SHR   : (3, 3),
-	InstructionType.SHL   : (3, 3),
+	InstructionType.ADD   : (2, 3),
+	InstructionType.SUB   : (2, 3),
+	InstructionType.DIV   : (2, 3),
+	InstructionType.MUL   : (2, 3),
+	InstructionType.MOD   : (2, 3),
+	InstructionType.SHR   : (2, 3),
+	InstructionType.SHL   : (2, 3),
 	InstructionType.INC   : (1, 2),
 	InstructionType.DEC   : (1, 2),
 	InstructionType.JMP   : (1, 1),
@@ -70,8 +72,8 @@ class Declaration:
 
 class BArgument:
 	def __init__(self, type_, mode, value):
-		self.mode = mode
 		self.type = type_
+		self.mode = mode
 		self.value = value
 
 	def __repr__(self):
@@ -286,6 +288,14 @@ class BParser:
 		if len(args) < num_args[0]:
 			self.throw_parser_error(ParserError.TOO_FEW_ARGUMENTS, (len(args), num_args[0]))
 			return
+
+		if InstructionType.ADD.value <= new_instruct.keyword.value <= InstructionType.SHL.value: #An arithmetic operation
+			if len(args) == 2:
+				new_instruct.args.append(BArgument(args[0].type, ArgumentMode.IMMEDIATE, args[0].value))
+
+		if new_instruct.keyword == InstructionType.OUT:
+			if len(args) == 1:
+				new_instruct.args.append(BArgument(ArgumentType.NUMBER, ArgumentMode.IMMEDIATE, 0))
 
 		self.pc += 1
 		program.instructions.append(new_instruct)

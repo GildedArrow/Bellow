@@ -7,13 +7,12 @@ import sys
 
 from bcodegen import load_program
 
-
 def main():
 	argc = len(sys.argv)
 	argv = sys.argv
 
-	filename = 'collatz.bellow'
-	output_name = 'collatz.bec'
+	filename = 'test.bellow'
+	output_name = 'test.bec'
 
 	lexer = blex.BLexer(filename)
 	parser = bparse.BParser(lexer)
@@ -24,11 +23,11 @@ def main():
 		code = code_generator.generate_bellow_code()
 		bcodegen.save_to_file(code, output_name)
 
-		#interpreter = binterpreter.BInterpreter()
-		#interpreter.program = load_program(output_name)
+		interpreter = binterpreter.BInterpreter()
+		interpreter.program = load_program(output_name)
 
-		#if interpreter.program:
-		#	interpreter.run()
+		if interpreter.program:
+			interpreter.run()
 	else:
 		print("Compilation failed.")
 		return

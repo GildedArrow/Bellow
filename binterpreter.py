@@ -119,11 +119,15 @@ class BInterpreter:
 		self.callstack = []
 		self.program = []
 		self.memory = np.zeros(MEMORY_LENGTH, dtype=np.uint32)
-		self.haderror = False
+		self.hadError = False
 
 	def throw_runtime_error(self, errortype):
-		pass
-		#TBA
+		self.hadError = True
+		print('[Runtime Error] ', end='')
+		if errortype == RuntimeError.DIVISION_BY_ZERO:
+			print('Attempt to divide by zero')
+		elif errortype == RuntimeError.MEMORY_ACCESS_VIOLATION:
+			print('Memory access violation')
 
 	def run(self):
 		while self.pc < len(self.program):
