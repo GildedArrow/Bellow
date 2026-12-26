@@ -56,25 +56,32 @@ Important: though constants are declared similarly to variables, they are not ac
     var my_var
     const my_const 20
     
-    
-    out #my_var,  0  //0
+    out #my_var  //0
     out 10, 1        //newline
-    out #my_const, 0 //0 ???
+    out #my_const //0 ???
 
 `#my_const` in the above example takes the value of the memory address 20, and dereferences it, the value of which is currently 0. The correct way to get the value of a constant is:
 
     const my_const 20
     
-    out my_const, 0 //Outputs 20
+    out my_const //Outputs 20
 
 ### Instruction Set
 
-**Arithmetic Operations**
+**Basic Operations**
 
-The result of these instructions are stored in the cell at value [a]
 | Opcode| Mnemonic | Usage| Definition
 |--|--|--|--|
 | `0x00` | `mov` | `mov a, b` | Moves value [a] into cell [b]
+| `0x08` | `inc` | `inc a` | Increments value [a] by 1
+| `0x09` | `dec` | `dec a` | Decrements value [a] by 1
+
+
+**Arithmetic Operations**
+
+The result of these instructions are stored in the immediate cell referenced in [a]. If an optional third argument is supplied, the result of the instruction is stored at the value of that cell instead.
+| Opcode| Mnemonic | Usage| Definition
+|--|--|--|--|
 | `0x01` | `add` | `add a, b` | Adds value [b] to value [a]
 | `0x02` | `sub` | `sub a, b` | Subtracts value [b] from value [a]
 | `0x03` | `div` | `div a, b` | Divides value [a] by value [b]
@@ -82,8 +89,7 @@ The result of these instructions are stored in the cell at value [a]
 | `0x05` | `mod` | `mod a, b` | Returns value [a] mod value [b]
 | `0x06` | `shr` | `shr a, b` | Shifts value [a] right [b] times
 | `0x07` | `shl` | `shl a, b` | Shifts value [a] left [b] times
-| `0x08` | `inc` | `inc a` | Increments value [a] by 1
-| `0x09` | `dec` | `dec a` | Decrements value [a] by 1
+
 
 **Control Flow**
 | Opcode| Mnemonic | Usage| Definition
