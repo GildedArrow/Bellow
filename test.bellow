@@ -1,9 +1,0 @@
-var a
-var b
-
-mov 5, a
-mov 6, b
-add #a, #b
-
-out #a
-out 10, 1
