@@ -1,4 +1,6 @@
-// Calculator
+// Description: Simple calculator program. Takes 3 inputs, first number, an operator,
+// and a second number, and computes the result.
+// Author: Will Terry
 
 const ADD 1
 const SUB 2
