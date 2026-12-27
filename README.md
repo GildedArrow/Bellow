@@ -97,7 +97,7 @@ The result of these instructions are stored in the immediate cell referenced in 
 | `0x0A` | `jmp` | `jmp pc` | Unconditionally sets program counter to value [pc]
 | `0x0B` | `jnz` | `jnz pc, a` | Sets program counter to value [pc] if value [a] is not equal to 0
 | `0x0C` | `jsr` | `jsr pc` | Sets program counter to value [pc] and saves return location
-| `0x0D` | `jz`  | `jz pc, a, b` | Sets program counter to value [pc] if value [a] is equal to 0
+| `0x0D` | `jz`  | `jz pc, a` | Sets program counter to value [pc] if value [a] is equal to 0
 | `0x0E` | `je`  | `je pc, a, b` | Sets program counter to value [pc] if value [a] is equal to value [b]
 | `0x0F` | `jne` | `jne pc, a, b` | Sets program counter to value [pc] if value [a] is not equal to value [b]
 | `0x10` | `jle` | `jle pc, a, b` | Sets program counter to value [pc] if value [a] is less than value [b]
