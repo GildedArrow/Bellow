@@ -8,32 +8,31 @@ var a
 var b
 
 .loop
-input inp
-
-mov 2, modtest
-jgr label, #inp, 2
-je endprime, #inp, 2
-jle ifoneorzero, #inp, 2
-.label
-mod #inp, #modtest, result
-je endcomposite, #result, 0
-inc modtest
-jle label, #modtest, #inp
-jmp endprime
-
-.endcomposite
-mov #modtest, a
-div #inp, #modtest, b
-out #a, 0
-out 42, 1
-out #b, 0
-jmp fullend
-.ifoneorzero
-out #inp, 0
-jmp fullend
-.endprime
-out 80, 1
-.fullend
-
-out 10, 1
-jmp loop
+    input inp
+    mov 2, modtest
+    
+    jgr label, #inp, 2
+    je endprime, #inp, 2
+    jle ifoneorzero, #inp, 2
+    .checknum
+        mod #inp, #modtest, result
+        je endcomposite, #result, 0
+        inc modtest
+        jle checknum, #modtest, #inp
+        jmp endprime
+    .endcomposite
+        mov #modtest, a
+        div #inp, #modtest, b
+        out #a
+        out 42, 1
+        out #b
+        jmp fullend
+    .ifoneorzero
+        out #inp
+        jmp fullend
+    .endprime
+        out 80, 1
+    .fullend
+        out 10, 1
+    
+    jmp loop
