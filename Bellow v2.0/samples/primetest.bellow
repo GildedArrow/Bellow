@@ -1,3 +1,6 @@
+// Description: Tests whether a number is prime or composite
+// Author: Workbench | Jacob W.
+
 var inp
 var result
 var modtest
