@@ -108,7 +108,7 @@ The result of these instructions are stored in the immediate cell referenced in 
 | Opcode| Mnemonic | Usage| Definition
 |--|--|--|--|
 | `0x12` | `out` | `out a, b` | Prints value [a]. If value [b] is equal to 0, print value [a] as a number, otherwise print value [a] as an ASCII character
-| `0x13` | `input` | `input a, b` | Halts program execution to get user input and stores it in value [a]
+| `0x13` | `input` | `input a` | Halts program execution to get user input and stores it in value [a]
 
 **Declarations**
 | Mnemonic | Usage| Definition
