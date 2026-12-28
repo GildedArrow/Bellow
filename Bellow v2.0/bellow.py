@@ -11,7 +11,7 @@ def main():
 	argc = len(sys.argv)
 	argv = sys.argv
 
-	filename = 'samples\\calculator.bellow'
+	filename = 'samples/calculator.bellow'
 	output_name = 'calculator.bec'
 
 	lexer = blex.BLexer(filename)

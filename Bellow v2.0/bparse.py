@@ -394,7 +394,7 @@ class BParser:
 					return
 
 			new_declaration = Declaration(declaration.type, declaration.name, declaration.line, declaration.col)
-			new_declaration.value = resolve_declaration.value.value
+			new_declaration.value = resolve_declaration.value
 			new_declarations.append(new_declaration)
 
 		program.declarations = new_declarations

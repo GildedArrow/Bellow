@@ -36,8 +36,8 @@ class BCodeGen:
 				vp += 1
 			elif i.type == DeclarationType.ARRAY:
 				i.mem_pos = vp
-				vp += i.value
-				for v in range(0, i.value):
+				vp += i.value.value
+				for v in range(0, i.value.value):
 					generated_data.append(0)
 
 		for i in self.program.instructions:
